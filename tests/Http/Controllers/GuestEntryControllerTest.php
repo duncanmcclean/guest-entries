@@ -1853,6 +1853,37 @@ it('cant store entry with existing files outside of the fields dynamic folder', 
     'another user' => [true],
 ]);
 
+it('cant store entry with existing files from the fields dynamic slug folder', function (array $data) {
+    Config::set('guest-entries.forms.create_comments.fields', ['title', 'attachment']);
+
+    AssetContainer::make('assets')->disk('local')->save();
+
+    Blueprint::make('comments')->setNamespace('collections.comments')->setContents(['fields' => [
+        ['handle' => 'title', 'field' => ['type' => 'text']],
+        ['handle' => 'attachment', 'field' => ['type' => 'assets', 'container' => 'assets', 'dynamic' => 'slug']],
+    ]])->save();
+
+    Collection::make('comments')->save();
+
+    Storage::disk('local')->put('alices-entry/passport.pdf', 'secret');
+    AssetContainer::find('assets')->makeAsset('alices-entry/passport.pdf')->save();
+
+    $this
+        ->post(route('statamic.guest-entries.store', 'create_comments'), [
+            ...$data,
+            'attachment' => [UploadedFile::fake()->create('mine.pdf'), 'alices-entry/passport.pdf'],
+        ])
+        ->assertRedirect();
+
+    $attachment = Entry::all()->last()->get('attachment');
+
+    $this->assertStringEndsWith('-mine.pdf', $attachment);
+    $this->assertStringNotContainsString('passport.pdf', $attachment);
+})->with([
+    'slug' => [['title' => 'This is great', 'slug' => 'alices-entry']],
+    'title' => [['title' => 'Alices Entry']],
+]);
+
 it('can store entry and ensure date is in same format defined in blueprint', function () {
     Blueprint::make('comments')
         ->setNamespace('collections.comments')

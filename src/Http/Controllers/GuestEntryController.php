@@ -425,7 +425,11 @@ class GuestEntryController extends Controller
             $files[] = $path;
         }
 
-        foreach ($this->existingFiles($entry, $key, $folder, $assetContainer, $request) as $existingFile) {
+        $existingFilesFolder = is_null($field->get('folder')) && $field->get('dynamic') === 'slug'
+            ? null
+            : $folder;
+
+        foreach ($this->existingFiles($entry, $key, $existingFilesFolder, $assetContainer, $request) as $existingFile) {
             $files[] = $existingFile;
         }
 
