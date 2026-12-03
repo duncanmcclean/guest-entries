@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.1.1 (2026-12-03)
+
+### What's fixed
+- Harden existing files in dynamic slug folders #147 by @duncanmcclean
+
+
+
 ## v6.1.0 (2026-11-12)
 
 ### What's new
