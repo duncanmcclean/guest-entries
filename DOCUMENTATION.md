@@ -549,7 +549,7 @@ You may also use the `auth` option to only allow logged-in users to submit a for
 * Inside Replicator and Grid fields, only sub-fields that are in the blueprint and visible are saved.
 * A submitted `slug` that's already taken gets a number added to the end, like generated slugs do.
 * The `site` input can only pick one of the collection's sites.
-* An existing file can only be attached if it's already on the entry, or inside the field's folder. For fields using a dynamic folder, that means the folder for this entry, author or slug.
+* An existing file can only be attached if it's already on the entry, or inside the field's folder. For fields using a dynamic `id` or `author` folder, that means the folder for this entry or author. Fields using a dynamic `slug` folder only accept files already on the entry.
 * The update and delete tags render nothing when the current user isn't allowed to use them.
 * Validation errors shown by `{{ guest-entries:errors }}` are now escaped.
 
