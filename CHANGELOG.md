@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.1.2 (2026-12-15)
+
+### What's fixed
+- Harden nested Grid and Replicator fields #149 by @duncanmcclean
+
+
+
 ## v6.1.1 (2026-12-03)
 
 ### What's fixed
