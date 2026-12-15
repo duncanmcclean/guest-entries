@@ -2712,16 +2712,18 @@ it('can store entry with grid field', function () {
     $this->assertStringContainsString('gadget.png', $entry->get('products')[1]['product_image']);
 });
 
-it('can store entry with grid and replicator fields and ensure nested fields that arent visible are not saved', function () {
+it('can store entry with grid and replicator fields and ensure nested fields that arent visible or use antlers are not saved', function () {
     Blueprint::make('comments')->setNamespace('collections.comments')->setContents(['fields' => [
         ['handle' => 'title', 'field' => ['type' => 'text']],
         ['handle' => 'rows', 'field' => ['type' => 'grid', 'fields' => [
             ['handle' => 'name', 'field' => ['type' => 'text']],
             ['handle' => 'approved', 'field' => ['type' => 'toggle', 'visibility' => 'hidden']],
+            ['handle' => 'note', 'field' => ['type' => 'textarea', 'antlers' => true]],
         ]]],
         ['handle' => 'blocks', 'field' => ['type' => 'replicator', 'sets' => ['main' => ['sets' => ['text' => ['fields' => [
             ['handle' => 'body', 'field' => ['type' => 'text']],
             ['handle' => 'approved', 'field' => ['type' => 'toggle', 'visibility' => 'read_only']],
+            ['handle' => 'note', 'field' => ['type' => 'markdown', 'antlers' => true]],
         ]]]]]]],
     ]])->save();
 
@@ -2730,8 +2732,8 @@ it('can store entry with grid and replicator fields and ensure nested fields tha
     $this
         ->post(route('statamic.guest-entries.store', 'create_comments'), [
             'title' => 'This is great',
-            'rows' => [['name' => 'Duncan', 'approved' => '1', 'not_in_grid' => 'Sneaky']],
-            'blocks' => [['type' => 'text', 'body' => 'Hello', 'approved' => '1', 'not_in_set' => 'Sneaky']],
+            'rows' => [['name' => 'Duncan', 'approved' => '1', 'note' => '{{ title }}', 'not_in_grid' => 'Sneaky']],
+            'blocks' => [['type' => 'text', 'body' => 'Hello', 'approved' => '1', 'note' => '{{ title }}', 'not_in_set' => 'Sneaky']],
         ])
         ->assertRedirect();
 
