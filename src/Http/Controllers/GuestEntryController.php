@@ -235,8 +235,10 @@ class GuestEntryController extends Controller
                             return $fieldHandle === 'type';
                         })
                         ->filter(function ($value, $fieldHandle) use ($setFields) {
+                            $field = $setFields->get($fieldHandle);
+
                             return in_array($fieldHandle, ['id', 'enabled'])
-                                || $setFields->get($fieldHandle)?->visibility() === 'visible';
+                                || ($field?->visibility() === 'visible' && ! $field->get('antlers'));
                         })
                         ->map(function ($value, $fieldHandle) use ($entry, $replicatorField, $index, $setFields, $request) {
                             $field = $setFields->get($fieldHandle);
@@ -260,8 +262,10 @@ class GuestEntryController extends Controller
                 ->map(function ($rowValue, $index) use ($entry, $gridField, $request) {
                     return collect($rowValue)
                         ->filter(function ($value, $fieldHandle) use ($gridField) {
+                            $field = $gridField->fieldtype()->fields()->get($fieldHandle);
+
                             return $fieldHandle === 'id'
-                                || $gridField->fieldtype()->fields()->get($fieldHandle)?->visibility() === 'visible';
+                                || ($field?->visibility() === 'visible' && ! $field->get('antlers'));
                         })
                         ->map(function ($value, $fieldHandle) use ($entry, $gridField, $request, $index) {
                             $field = $gridField->fieldtype()->fields()->get($fieldHandle);
